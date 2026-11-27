@@ -98,6 +98,12 @@ nav a:hover,nav a:focus-visible{color:var(--acc)}
 .checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .checks li{padding-left:28px;position:relative}
 .checks li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:22px}
+.gal-v{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.gal video{display:block;width:100%;border-radius:10px;background:#000}
+.gal figcaption{padding:10px 4px 2px;font-size:14px;color:var(--mute)}
+.gal figcaption b{display:block;color:var(--ink);font-family:Poppins;font-size:17px;margin-bottom:2px}
 .reel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.42fr);gap:18px;align-items:start;margin-top:28px}
 .reel figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
 .reel video{display:block;width:100%;border-radius:10px;background:#000}
@@ -172,18 +178,16 @@ footer h2{color:#fff}footer p{color:#9fb0a6}
   <div class="case-head">
     <div>
       <div class="kicker">Gráficos animados para eventos · Piezas de muestra</div>
-      <h2>Aperturas, informes en cifras e invitaciones para redes</h2>
+      <h2>15 formatos animados para eventos, informes y redes</h2>
     </div>
     <div>
-      <p>Animaciones del tipo que se usa en foros, informes y eventos públicos: la pantalla de apertura antes de empezar, los resultados de un programa contados con números y gráficas, y la invitación en formato vertical para historias y reels.</p>
-      <p class="note">Eventos y cifras ficticios, hechos como muestra de estilo.</p>
+      <p>Lo que se proyecta y se publica alrededor de un evento: aperturas, cintillos, programas, cuentas regresivas, informes con gráficas y mapas, y piezas verticales y cuadradas para redes.</p>
+      <p class="note">Instituciones, eventos y cifras ficticios, hechos como muestra de estilo. Cada uno se adapta a la identidad del cliente.</p>
     </div>
   </div>
-  <div class="reel">
-    <figure><video src="muestra-apertura.mp4" poster="poster-apertura.jpg" muted playsinline controls preload="none"></video><figcaption><b>Apertura de evento</b>Pantalla de bienvenida con fecha, sede y participantes. 16:9 para proyector.</figcaption></figure>
-    <figure><video src="muestra-informe.mp4" poster="poster-informe.jpg" muted playsinline controls preload="none"></video><figcaption><b>Informe en cifras</b>Resultados de un programa con contadores y gráfica animada. 16:9.</figcaption></figure>
-    <figure class="v"><video src="muestra-invitacion.mp4" poster="poster-invitacion.jpg" muted playsinline controls preload="none"></video><figcaption><b>Invitación para redes</b>Vertical 9:16 para historias y reels.</figcaption></figure>
-  </div>
+  <div class="gal"><figure><video src="muestra-apertura.mp4" poster="poster-apertura.jpg" muted playsinline controls preload="none"></video><figcaption><b>Apertura de evento</b>Bienvenida con fecha, sede y participantes, para proyector.</figcaption></figure><figure><video src="muestra-cintillo.mp4" poster="poster-cintillo.jpg" muted playsinline controls preload="none"></video><figcaption><b>Cintillo para transmisión</b>Nombre y cargo de quien habla, para transmisiones en vivo.</figcaption></figure><figure><video src="muestra-regresiva.mp4" poster="poster-regresiva.jpg" muted playsinline controls preload="none"></video><figcaption><b>Cuenta regresiva</b>Para pantalla antes de que empiece un concierto o evento.</figcaption></figure><figure><video src="muestra-agenda.mp4" poster="poster-agenda.jpg" muted playsinline controls preload="none"></video><figcaption><b>Programa del evento</b>Horarios y actividades del día, listos para proyectar.</figcaption></figure><figure><video src="muestra-ponente.mp4" poster="poster-ponente.jpg" muted playsinline controls preload="none"></video><figcaption><b>Presentación de ponente</b>Tarjeta animada de quien da la conferencia.</figcaption></figure><figure><video src="muestra-registro.mp4" poster="poster-registro.jpg" muted playsinline controls preload="none"></video><figcaption><b>Registro con QR</b>Pantalla de entrada para que el público registre su asistencia.</figcaption></figure><figure><video src="muestra-informe.mp4" poster="poster-informe.jpg" muted playsinline controls preload="none"></video><figcaption><b>Informe en cifras</b>Resultados de un programa con contadores y gráfica de barras.</figcaption></figure><figure><video src="muestra-dona.mp4" poster="poster-dona.jpg" muted playsinline controls preload="none"></video><figcaption><b>Gráfica de dona</b>Distribución de resultados por grupo, animada.</figcaption></figure><figure><video src="muestra-mapa.mp4" poster="poster-mapa.jpg" muted playsinline controls preload="none"></video><figcaption><b>Mapa de obras</b>Puntos de obra por colonia que aparecen uno por uno.</figcaption></figure><figure><video src="muestra-linea.mp4" poster="poster-linea.jpg" muted playsinline controls preload="none"></video><figcaption><b>Línea del tiempo</b>Avance de una obra por etapas, con porcentaje.</figcaption></figure><figure><video src="muestra-gracias.mp4" poster="poster-gracias.jpg" muted playsinline controls preload="none"></video><figcaption><b>Agradecimientos</b>Cierre de evento con créditos a quienes participaron.</figcaption></figure></div>
+  <h3 style="margin:36px 0 0">Para redes sociales</h3>
+  <div class="gal gal-v"><figure><video src="muestra-invitacion.mp4" poster="poster-invitacion.jpg" muted playsinline controls preload="none"></video><figcaption><b>Invitación para redes</b>9:16</figcaption></figure><figure><video src="muestra-aviso.mp4" poster="poster-aviso.jpg" muted playsinline controls preload="none"></video><figcaption><b>Aviso importante</b>9:16</figcaption></figure><figure><video src="muestra-becas.mp4" poster="poster-becas.jpg" muted playsinline controls preload="none"></video><figcaption><b>Convocatoria</b>9:16</figcaption></figure><figure><video src="muestra-sabias.mp4" poster="poster-sabias.jpg" muted playsinline controls preload="none"></video><figcaption><b>¿Sabías que?</b>1:1 para feed</figcaption></figure></div>
 </div></section>
 <section class="band case" id="automatizacion"><div class="wrap"><div class="kicker">Además del video</div><h2>También automatizo procesos</h2><p style="margin-top:12px">Herramientas con códigos QR, hojas de cálculo y tableros que uso en almacén y producción.</p></div></section>
 <section class="band case" id="traumalogic"><div class="wrap">
