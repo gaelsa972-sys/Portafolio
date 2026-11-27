@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gael García · Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo y práctico, como un ingeniero que resuelve cosas en planta
+   IDEA: una carpeta de casos de mejora: cada proyecto es un "antes → herramienta → resultado"
+   PICTURE: el video explicativo del sistema QR dentro de un marco de monitor, en el primer pantallazo
+   COLOUR and TYPE: fondo verde casi negro / blanco hueso, verde #4ade80 como acento; Poppins + Inter (mismas letras que sus videos)
+   LAYOUT: hero con video, luego 3 casos a todo lo ancho, servicios y cierre */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f5f2,#0b120f);--ink:light-dark(#0d1511,#eef3ef);--mute:light-dark(#55625b,#9fb0a6);
+  --card:light-dark(#ffffff,#13201a);--line:light-dark(#dbe3dd,#22342b);--acc:light-dark(#11804a,#4ade80);
+  --accbg:light-dark(#dff5e8,#163a27);--warn:light-dark(#a15c00,#fbbf24);--deep:#0b120f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-family:Poppins;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 4px}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;color:var(--mute);margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tag{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:14px}
+.monitor{background:#0b120f;border-radius:18px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);border:1px solid #23342b}
+.monitor video{display:block;width:100%;border-radius:10px;aspect-ratio:16/9;background:#000}
+.monitor small{display:block;color:#9fb0a6;font-size:13px;padding:8px 4px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:light-dark(#fff,#06110b);font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font:700 clamp(26px,3.4vw,34px)/1 Poppins;color:var(--acc)}
+.stat span{font-size:14px;color:var(--mute)}
+.case{border-top:1px solid var(--line)}
+.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-bottom:34px}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.flow div b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.tool p{font-size:15px;color:var(--mute);margin:0}
+.status{align-self:flex-start;font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px;background:var(--accbg);color:var(--acc)}
+.status.pilot{background:light-dark(#fff1d6,#3a2a08);color:var(--warn)}
+.shot{border-radius:12px;overflow:hidden;background:#0b120f}
+.shot video,.shot img{display:block;width:100%}
+/* etiqueta de charola */
+.label{background:#fff;color:#0b2a4a;border-radius:12px;padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:2px solid #0b5aa8}
+.label img{width:96px;height:96px;image-rendering:pixelated}
+.label .brand{font:700 12px Inter;color:#0b5aa8}
+.label .name{font:700 19px/1.2 Poppins;margin:4px 0}
+.label .meta{font-size:13px;color:#33506e}
+/* remisión */
+.rem{background:#fff;color:#14201a;border-radius:12px;padding:14px;font-size:13px;border:1px solid #d5dcd7}
+.rem .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rem .top b{font-family:Poppins}
+.rem table{width:100%;border-collapse:collapse}
+.rem th{font-size:11px;text-align:left;color:#6b7a71;font-weight:600;padding:4px 4px;border-bottom:1px solid #e3e8e5}
+.rem td{padding:6px 4px;border-bottom:1px solid #eef1ef;white-space:nowrap}
+.rem tr.new td{background:#e5f7ec}
+.rem .ok{color:#11804a;font-weight:700}
+.rem .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rem .chips span{border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;background:#eef4f0}
+.scanbar{height:3px;background:#11804a;border-radius:3px;margin:6px 0 8px;animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:scaleX(.2);transform-origin:left}50%{transform:scaleX(1)}}
+/* tablero */
+.dash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{border-left:3px solid var(--line);padding-left:12px}
+.kpi b{display:block;font:700 26px/1.1 Poppins;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.hours{display:grid;gap:7px}
+.hr{display:grid;grid-template-columns:58px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.hr .t{color:var(--mute);white-space:nowrap}
+.bars{position:relative;height:22px;background:light-dark(#eef2ef,#0f1a15);border-radius:6px;overflow:hidden}
+.bars i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:6px;opacity:.9}
+.bars u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.7}
+.hr .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hr.low .bars i{background:var(--warn)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:14px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);margin-right:6px;vertical-align:-1px}
+.legend u{display:inline-block;width:2px;height:12px;background:var(--ink);margin-right:6px;vertical-align:-1px}
+.downtime{margin-top:20px;border-radius:12px;padding:14px 16px;background:light-dark(#fff6e3,#2b2108);border:1px solid light-dark(#f1d9a6,#4a3a12)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.video-case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:4px;background:var(--acc)}
+.reel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.42fr);gap:18px;align-items:start;margin-top:28px}
+.reel figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.reel video{display:block;width:100%;border-radius:10px;background:#000}
+.reel figcaption{padding:12px 4px 4px;font-size:15px;color:var(--mute)}
+.reel figcaption b{display:block;color:var(--ink);font-family:Poppins;font-size:18px;margin-bottom:4px}
+@media(max-width:900px){.reel{grid-template-columns:minmax(0,1fr)}.reel figure.v{max-width:360px}}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.svc h3{margin-bottom:10px}.svc p{font-size:15px;color:var(--mute);margin:0}
+footer{background:var(--deep);color:#eef3ef}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{color:#fff}footer p{color:#9fb0a6}
+@media(max-width:900px){.hero,.case-head,.video-case{grid-template-columns:minmax(0,1fr)}.tools,.services{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats,.flow{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{font-size:14px}.hr{grid-template-columns:48px minmax(0,1fr) 78px}}
+@media(prefers-reduced-motion:reduce){.scanbar{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Gael García</b><a href="#traumalogic">Automatización</a><a href="#tablero">Tableros</a><a href="#video">Video</a><a href="#animaciones">Animaciones</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="kicker">Ingeniero Industrial · Guadalajara, Jal.</div>
+    <h1>Convierto procesos manuales en herramientas que la gente sí usa</h1>
+    <p class="lead">Automatizo el control de equipos, inventario y reportes con códigos QR, Google Sheets, Apps Script y Excel. También produzco videos explicativos y de proyectos.</p>
+    <div class="tags"><span class="tag">Códigos QR</span><span class="tag">Google Sheets + Apps Script</span><span class="tag">Excel / Power BI</span><span class="tag">Edición de video</span><span class="tag">Gráficos animados</span></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#traumalogic">Ver proyectos</a><a class="btn ghost" href="https://wa.me/523311169424">WhatsApp: 33 1116 9424</a></div>
+    <div class="stats">
+      <div class="stat"><b>≈80</b><span>equipos médicos controlados con QR</span></div>
+      <div class="stat"><b>25</b><span>personas capacitadas en el sistema</span></div>
+      <div class="stat"><b>13 min</b><span>video de proyecto entregado en 3 días</span></div>
+    </div>
+  </div>
+  <div class="monitor">
+    <video src="explicativo-qr.mp4" poster="poster-qr.jpg" autoplay muted loop playsinline controls></video>
+    <small>Video explicativo animado que hice del sistema QR</small>
+  </div>
+</div></header>
+
+<section class="band case" id="traumalogic"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="kicker">Caso 1 · Distribuidor de dispositivos médicos (Traumalogic)</div>
+      <h2>Estandarización de procesos en almacén con QR y escáner</h2>
+    </div>
+    <div>
+      <p>El almacén presta consolas y charolas de instrumental a hospitales. El control de mantenimientos, limpiezas, piezas y remisiones se llevaba en papel y en archivos sueltos, con errores de captura y poca trazabilidad para auditorías.</p>
+      <div class="flow">
+        <div><b>Antes</b>Papel, Excel suelto y datos escritos a mano</div>
+        <div><b>Herramienta</b>Páginas con QR conectadas a Google Sheets</div>
+        <div><b>Resultado</b>Cada equipo con su historial al escanearlo</div>
+      </div>
+    </div>
+  </div>
+  <div class="tools">
+    <article class="tool">
+      <span class="status">En uso</span>
+      <h3>QR para consolas y charolas</h3>
+      <div class="shot"><video src="explicativo-qr.mp4" poster="poster-qr.jpg" muted loop playsinline controls preload="none"></video></div>
+      <p>Cada equipo tiene un QR. Al escanearlo se ve su estatus, último mantenimiento, última limpieza y el conteo de instrumental. Implementado en ≈80 consolas y charolas, con 25 personas capacitadas.</p>
+    </article>
+    <article class="tool">
+      <span class="status">En uso</span>
+      <h3>Etiquetas QR de charolas esterilizadas</h3>
+      <div class="label">
+        <img alt="Código QR de ejemplo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALgAAAC4CAIAAADfUbGQAAADHklEQVR4nO3dsZHVMBRAUZYhpBNKoV5KoRNyE5Ci4YqVkP05J4TB6zV3FLyR5bfruj7An3w8fQM8g1BIhEIiFBKhkAiFRCgkn0Z/8fnL1397J3/px/dvv/3z2fsfXWeVpz9PKwqJUEiEQiIUEqGQCIVEKCTDOcrI7nnDyKk5xOjnrnoOT3meVhQSoZAIhUQoJEIhEQqJUEim5ygjq+Ycu+cTq/ap7J6v3O15WlFIhEIiFBKhkAiFRCgkQiFZNke5m9k5xO65yNNZUUiEQiIUEqGQCIVEKCRCIXnZOcqqfSTmK79YUUiEQiIUEqGQCIVEKCRCIVk2R/nf5gqvem7KiBWFRCgkQiERColQSIRCIhSS6TnKU747s3vfyarn8JTnaUUhEQqJUEiEQiIUEqGQCIVkOEe5236I3XbPS57+PK0oJEIhEQqJUEiEQiIUEqGQDOcou/dnnJpbnDrvZNXPPfX/YkUhEQqJUEiEQiIUEqGQCIXkdufMntq3ceo9nVPnrMzepxWFRCgkQiERColQSIRCIhSSt+u6pv7Bq+47WfV77XbqPSMrColQSIRCIhQSoZAIhUQoJNPv9Yyceo/mKd8lvtt7UrP3Y0UhEQqJUEiEQiIUEqGQCIVkej/KyFO+OzOy+5ySVdc5NTeyopAIhUQoJEIhEQqJUEiEQrJsjnI3p+Ycq65z6jvM9qPwLkIhEQqJUEiEQiIUEqGQLHuv55S7nVMyup/d7zGNOGeWf0ooJEIhEQqJUEiEQiIUkunv9dxtbrH7Ok//HvKIc2bZQigkQiERColQSIRCIhSSZd89PvUdmdnrnJpbjNztPr3Xw7sIhUQoJEIhEQqJUEiEQrJsjnI3s/OD3fs5Tn3/aNU8xopCIhQSoZAIhUQoJEIhEQrJy85RRu42n9h9Ds2q/T1WFBKhkAiFRCgkQiERColQSJbNUU6dmzKy+35OzWNOnf9rRSERColQSIRCIhQSoZAIhWR6jvKU7/is2i+y292+4zNiRSERColQSIRCIhQSoZAIheTtuq7T98ADWFFIhEIiFBKhkAiFRCgkQiH5CdW8CApDyJe1AAAAAElFTkSuQmCC">
+        <div><div class="brand">TRAUMALOGIC</div><div class="name">Charola de artroscopía 1</div><div class="meta">TL-ART-01 · Escanea para ver piezas y estatus</div></div>
+      </div>
+      <p>Las charolas esterilizadas se ven iguales por fuera. Ahora cada una lleva una etiqueta con QR sobre el empaque de esterilización, que abre su ficha con el contenido y la información clave.</p>
+    </article>
+    <article class="tool">
+      <span class="status pilot">En prueba piloto</span>
+      <h3>App de remisiones: almacén ↔ contabilidad</h3>
+      <div class="rem" aria-label="Ejemplo de remisión">
+        <div class="top"><b>Remisión 0148</b><span>Hospital Real San José</span></div>
+        <div class="scanbar"></div>
+        <table>
+          <thead><tr><th>REF</th><th>Lote</th><th>Caducidad</th><th>Usado</th></tr></thead>
+          <tbody>
+            <tr><td>AR-1204</td><td>L23-881</td><td>03/2028</td><td class="ok">Sí</td></tr>
+            <tr class="new"><td>AR-3310</td><td>L24-102</td><td>11/2027</td><td class="ok">Sí</td></tr>
+            <tr><td>AR-0907</td><td>L22-554</td><td>07/2027</td><td>No</td></tr>
+          </tbody>
+        </table>
+        <div class="chips"><span>Almacén: cerrada con total real</span><span>Contabilidad: solo lectura</span></div>
+      </div>
+      <p>Con una pistola de código de barras, la remisión se llena sola con número de parte, lote y caducidad, sin errores de dedo. Almacén marca lo que sí se usó y contabilidad la revisa sin pedir archivos.</p>
+    </article>
+  </div>
+  <p class="note">Las fichas, etiquetas y remisiones que se ven aquí usan datos de ejemplo.</p>
+</div></section>
+
+<section class="band case" id="tablero"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="kicker">Caso 2 · Planta de manufactura electrónica</div>
+      <h2>Tablero plan vs real para la junta diaria de producción</h2>
+    </div>
+    <div>
+      <p>Tablero que muestra hora por hora lo planeado contra lo producido, el cumplimiento por turno y la falla que más tiempo muerto causó. Se usa a diario en la junta de la línea para decidir a qué soporte presionar.</p>
+      <p class="note">Recreación con datos de ejemplo, sin información de la empresa.</p>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="kpis">
+      <div class="kpi"><b>1,200</b><span>plan del turno</span></div>
+      <div class="kpi"><b>1,104</b><span>producido</span></div>
+      <div class="kpi"><b>92%</b><span>cumplimiento</span></div>
+      <div class="kpi"><b>45 min</b><span>tiempo muerto</span></div>
+    </div>
+    <div class="hours" id="hours"></div>
+    <div class="legend"><span><i></i>Real</span><span><u></u>Plan por hora</span></div>
+    <div class="downtime"><b>Falla con más tiempo muerto:</b> paro de horno de 12:00 a 12:45 (45 min). Responsable: Equipos.</div>
+  </div>
+</div></section>
+
+<section class="band case" id="video"><div class="wrap video-case">
+  <div class="monitor">
+    <video src="avance-video-escolar.mp4" poster="poster-escolar.jpg" muted playsinline controls preload="metadata"></video>
+    <small>Avance de 44 s. El video completo dura 13 min.</small>
+  </div>
+  <div>
+    <div class="kicker">Caso 3 · Video de proyecto escolar</div>
+    <h2>"De mi salón a mi comunidad"</h2>
+    <p style="margin-top:14px">Video final de un proyecto de medio ambiente de un grupo de bachillerato: limpieza de parques, plantación de árboles y donación de ropa. Lo armé con su material, siguiendo la rúbrica de la maestra etapa por etapa.</p>
+    <ul class="checks">
+      <li>Guion por etapas: diagnóstico, objetivos, recursos, ejecución y resultados</li>
+      <li>Mapas con coordenadas y datos con fuente citada</li>
+      <li>Narración del grupo, 12 entrevistas y efecto de gris a color</li>
+      <li>Entregado en 3 días y con los cambios del cliente aplicados</li>
+    </ul>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px">
+      <video src="muestra-reel-jornada.mp4" poster="poster-reel.jpg" muted playsinline controls preload="none" style="width:150px;flex:none;border-radius:10px;background:#000;aspect-ratio:9/16"></video>
+      <div><b style="font-family:Poppins;font-size:18px">Versión reel para redes</b><p style="font-size:15px;color:var(--mute);margin:6px 0 0">Resumen de jornada de 29 s en vertical, con cortes rápidos, textos grandes y contadores. El formato que se publica el mismo día del evento.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band case" id="animaciones"><div class="wrap">
+  <div class="case-head">
+    <div>
+      <div class="kicker">Piezas de muestra · Gráficos animados para eventos</div>
+      <h2>Aperturas, informes en cifras e invitaciones para redes</h2>
+    </div>
+    <div>
+      <p>Animaciones del tipo que se usa en foros, informes y eventos públicos: la pantalla de apertura antes de empezar, los resultados de un programa contados con números y gráficas, y la invitación en formato vertical para historias y reels.</p>
+      <p class="note">Eventos y cifras ficticios, hechos como muestra de estilo.</p>
+    </div>
+  </div>
+  <div class="reel">
+    <figure><video src="muestra-apertura.mp4" poster="poster-apertura.jpg" muted playsinline controls preload="none"></video><figcaption><b>Apertura de evento</b>Pantalla de bienvenida con fecha, sede y participantes. 16:9 para proyector.</figcaption></figure>
+    <figure><video src="muestra-informe.mp4" poster="poster-informe.jpg" muted playsinline controls preload="none"></video><figcaption><b>Informe en cifras</b>Resultados de un programa con contadores y gráfica animada. 16:9.</figcaption></figure>
+    <figure class="v"><video src="muestra-invitacion.mp4" poster="poster-invitacion.jpg" muted playsinline controls preload="none"></video><figcaption><b>Invitación para redes</b>Vertical 9:16 para historias y reels.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band case" id="servicios"><div class="wrap">
+  <h2>¿En qué te puedo ayudar?</h2>
+  <div class="services">
+    <div class="svc"><h3>Control con códigos QR</h3><p>Fichas de equipos, herramientas o charolas que se consultan y actualizan desde el celular, con historial en Google Sheets.</p></div>
+    <div class="svc"><h3>Automatización de reportes</h3><p>Archivos de Excel o Sheets que hoy se juntan a mano, convertidos en un proceso de minutos, más tableros para juntas.</p></div>
+    <div class="svc"><h3>Edición de video y animación</h3><p>Videos de proyectos y eventos, aperturas, informes en cifras, invitaciones para redes y explicativos animados.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contacto"><div class="wrap">
+  <div><h2>¿Tienes un proceso que se hace a mano?</h2><p style="margin-top:12px">Cuéntamelo y te digo cómo se puede automatizar.</p><p><b style="color:#fff">Gael García</b> · Ingeniero Industrial (UdeG) · Guadalajara, Jal.</p></div>
+  <div style="text-align:right"><a class="btn" href="https://wa.me/523311169424">Escríbeme por WhatsApp</a><p style="margin:10px 0 0">WhatsApp: 33 1116 9424</p></div>
+</div></footer>
+
+<script>
+{
+  const plan = 150;
+  const real = [142, 155, 148, 151, 139, 97, 136, 136];
+  const start = 7;
+  const box = document.getElementById('hours');
+  const max = 170;
+  box.innerHTML = real.map((r, i) => {
+    const h = String(start + i).padStart(2, '0') + ':00';
+    const low = r < plan * 0.9 ? ' low' : '';
+    return `<div class="hr${low}"><span class="t">${h}</span><div class="bars"><i style="width:${(r / max * 100).toFixed(1)}%"></i><u style="left:${(plan / max * 100).toFixed(1)}%"></u></div><span class="n">${r} / ${plan}</span></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
